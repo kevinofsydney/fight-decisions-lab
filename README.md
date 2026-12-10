@@ -228,6 +228,27 @@ So any historical test that shows a decision model the fighters' names is measur
 not prediction. That's why every result above uses anonymised bouts. For these models, the only
 fully clean test is a forward one: predictions logged before the fight happens.
 
+## Forward test
+
+A backtest can only use fights that already happened, and these models may have read about
+those. The cleanest test is a fight that hasn't happened yet. Before each card I log every
+model's prediction, with a timestamp and the market price at that moment, then score them once
+the results are in. Since memory can't help with a fight that hasn't happened, these runs
+include a second set with fighter names shown.
+
+| Card | Date | Predictions | Status |
+|---|---|---|---|
+| [UFC 335: Oliveira vs. Lopes](forward/2026-12-12/README.md) | 2026-12-12 | 13 bouts × 3 models × 2 variants | Awaiting results |
+
+```bash
+uv run python -m lab.forward predict    # next scheduled card
+uv run python -m lab.forward score --event-date 2026-12-12   # after the results are in
+```
+
+A handful of cards won't settle anything on their own (the backtest needed thousands of bouts
+to separate these models), but over time they'll show whether the backtest numbers hold on
+fights no model could have seen.
+
 ## How I kept it fair
 
 - **Nothing from the future.** Every stat comes from fights before the bout in question. The

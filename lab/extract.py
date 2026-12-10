@@ -43,6 +43,32 @@ def shown_as_a(bout_id: str, is_a: bool) -> bool:
     return is_a != flip
 
 
+def pair_sides(
+    sides: pd.DataFrame, keys: list[str]
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """One row per bout from a two-rows-per-bout sides table: the A row, the B row, and the
+    pre-fight frame the prompt is built from (bout fields, names, a_<key> / b_<key> stats)."""
+    sides["pick"] = [shown_as_a(b, bool(a)) for b, a in zip(sides.bout_id, sides.is_a, strict=True)]
+    a = sides[sides.pick].set_index("bout_id")
+    b = sides[~sides.pick].set_index("bout_id")
+    common = a.index.intersection(b.index)
+    a, b = a.loc[common], b.loc[common]
+
+    cols: dict[str, pd.Series] = {
+        "event_date": pd.to_datetime(a.event_date).dt.date,
+        "year": a.year,
+        **{c: a[c] for c in ["weight_class", "division", "sex", "is_title", "scheduled_rounds"]},
+        "a_name": a.fighter_name,
+        "b_name": b.fighter_name,
+        "a_stance": a.self_stance,
+        "b_stance": b.self_stance,
+    }
+    for k in keys:
+        cols[f"a_{k}"], cols[f"b_{k}"] = a[f"self_{k}"], b[f"self_{k}"]
+    out = pd.DataFrame(cols, index=common)
+    return a, b, out
+
+
 def extract() -> pd.DataFrame:
     db = config.fightdb_repo() / "data" / "fightdb.duckdb"
     con = duckdb.connect(str(db), read_only=True)
@@ -65,24 +91,7 @@ def extract() -> pd.DataFrame:
     ]
     keys = [s.key for s in stats]
 
-    sides["pick"] = [shown_as_a(b, bool(a)) for b, a in zip(sides.bout_id, sides.is_a, strict=True)]
-    a = sides[sides.pick].set_index("bout_id")
-    b = sides[~sides.pick].set_index("bout_id")
-    common = a.index.intersection(b.index)
-    a, b = a.loc[common], b.loc[common]
-
-    cols: dict[str, pd.Series] = {
-        "event_date": pd.to_datetime(a.event_date).dt.date,
-        "year": a.year,
-        **{c: a[c] for c in ["weight_class", "division", "sex", "is_title", "scheduled_rounds"]},
-        "a_name": a.fighter_name,
-        "b_name": b.fighter_name,
-        "a_stance": a.self_stance,
-        "b_stance": b.self_stance,
-    }
-    for k in keys:
-        cols[f"a_{k}"], cols[f"b_{k}"] = a[f"self_{k}"], b[f"self_{k}"]
-    out = pd.DataFrame(cols, index=common)
+    a, b, out = pair_sides(sides, keys)
     out["a_won"] = a.won.astype(bool)
     out["method"] = a.method_group
     out["end_round"] = a.end_round
