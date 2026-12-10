@@ -5,3 +5,4 @@ __pycache__/
 .ruff_cache/
 # Derived from the fight-analyser database; rebuild with `python -m lab.extract`.
 data/
+runs/_log_*.txt

@@ -79,6 +79,47 @@ About 1,200 input tokens per bout with all three questions in one request:
 
 Newest first. Each entry links its report in `results/`.
 
+- **2026-12-10: comparison round on the tuning set (200 bouts, 2008–2011).** Four runs for
+  $0.081, 800 answers, no errors. `lab.score` now adds ranking quality (AUC), a calibration
+  table, and log loss after one-parameter confidence scaling, fitted out of fold.
+
+  Winner (closing line on the same bouts: accuracy 0.726, AUC 0.819, log loss 0.545):
+
+  | Run | Accuracy | AUC | Raw log loss | Scaled log loss | Scaled vs coin flip [95% CI] |
+  |---|---|---|---|---|---|
+  | Jev, anon | 0.628 | 0.670 | 0.839 | 0.661 | −0.033 [−0.073, +0.010] |
+  | Gemini Decision 1, anon | 0.620 | 0.671 | 0.652 | 0.655 | −0.038 [−0.077, +0.001] |
+  | GPT-6 Luna Decisions, anon | 0.623 | 0.654 | 2.881 | 0.674 | −0.019 [−0.051, +0.012] |
+  | Jev, named | 0.684 | 0.741 | 0.651 | 0.602 | −0.092 [−0.144, −0.038] |
+  | Jev, names only | **0.751** | **0.844** | 0.519 | 0.496 | −0.197 [−0.268, −0.123] |
+
+  Method and round, log loss against base rates from earlier years (negative is better):
+
+  | Run | Method raw | Method scaled | Round raw | Round scaled |
+  |---|---|---|---|---|
+  | Jev, anon | +0.172 | −0.043 [−0.108, +0.022] | +0.121 | +0.087 [+0.020, +0.152] |
+  | Gemini, anon | **−0.096 [−0.187, −0.011]** | −0.099 [−0.168, −0.035] | −0.036 | −0.040 [−0.090, +0.007] |
+  | GPT-6 Luna, anon | +2.716 | −0.059 [−0.125, +0.006] | +0.923 | +0.093 [+0.023, +0.159] |
+  | Jev, named | +0.010 | −0.100 [−0.175, −0.028] | +0.095 | +0.079 [+0.012, +0.141] |
+  | Jev, names only | −0.211 | −0.227 [−0.313, −0.141] | −0.049 | −0.057 [−0.119, +0.003] |
+
+  - **Memorisation is real.** With no stats at all, Jev picks 75% of winners and ranks fighters
+    better than the closing line. Pre-fight knowledge can't beat the market like that, so the
+    model knows these fights or these careers. Adding names to the stats also helps (named
+    beats anon). Any historical test that shows names is contaminated, and only `anon` and
+    forward tests mean anything.
+  - **From stats alone, all three are weak on the winner.** Each picks about 62% of winners
+    (the market gets 73%) with an AUC of about 0.67. After scaling, all three sit just below a
+    coin flip, and no interval clears zero on 200 bouts.
+  - **Calibration differs a lot.**
+    - Gemini comes almost calibrated out of the box (fitted temperature 0.76).
+    - Jev is very overconfident (0.28).
+    - GPT-6 Luna Decisions is extremely overconfident: it often returns near-certain
+      probabilities (temperature 0.04), so its raw log loss is unusable.
+  - **Gemini is the only anon model with a method signal:** its method log loss beats base rates
+    both raw and scaled. None beats base rates on round once scaled, and Jev and OpenAI are
+    worse.
+
 - **2026-12-10: Jev 1.14, tuning set (200 bouts, 2008–2011), anon.** Cost $0.018, median
   0.44s per bout, no errors. [Report](results/typesafe_jev-1.14__tuning__anon.md).
   - **Winner:**

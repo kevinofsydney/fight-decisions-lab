@@ -28,3 +28,20 @@ def test_walk_forward_rates_ignore_same_and_later_years():
     probs = baseline_round(row, rates)
     assert np.isclose(sum(probs.values()), 1.0)
     assert probs["r1"] > probs["r2"]
+
+
+def test_tempering_softens_an_overconfident_model():
+    from lab.score import auc, tempered
+
+    rng = np.random.default_rng(1)
+    true_p = rng.uniform(0.3, 0.7, 2000)
+    won = rng.uniform(size=2000) < true_p
+    # Reports 0.95 / 0.05 whenever the real chance is above / below 0.5.
+    said = np.where(true_p > 0.5, 0.95, 0.05)
+    probs = [{"A": s, "B": 1 - s} for s in said]
+    truth = ["A" if w else "B" for w in won]
+    ll, t = tempered(probs, truth)
+    raw = logloss(np.where(won, said, 1 - said))
+    assert t < 0.5
+    assert ll.mean() < raw.mean()
+    assert 0.5 < auc(said, won.astype(int)) < 0.7
