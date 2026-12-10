@@ -22,7 +22,7 @@ from lab import config
 from lab.client import DecisionsClient, DecisionsError
 from lab.prompt import VARIANTS, build_questions, build_state
 
-CHARS_PER_TOKEN = 3.0  # deliberately low, so cost estimates err high
+CHARS_PER_TOKEN = 1.7  # Jev counted ~2,060 tokens for ~3,700 chars; errs slightly high
 
 
 def load_bouts(split: str, limit: int | None, seed: int) -> pd.DataFrame:
@@ -46,7 +46,7 @@ def request_for(row: dict, glossary: dict, variant: str) -> tuple[dict, dict]:
 
 
 def estimate_tokens(state: dict, questions: dict) -> int:
-    return int(len(json.dumps(state)) + len(json.dumps(questions))) // int(CHARS_PER_TOKEN)
+    return int((len(json.dumps(state)) + len(json.dumps(questions))) / CHARS_PER_TOKEN)
 
 
 def main(argv: list[str] | None = None) -> int:

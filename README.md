@@ -79,4 +79,18 @@ About 1,200 input tokens per bout with all three questions in one request:
 
 Newest first. Each entry links its report in `results/`.
 
-- _None yet._
+- **2026-12-10: Jev 1.14, tuning set (200 bouts, 2008–2011), anon.** Cost $0.018, median
+  0.44s per bout, no errors. [Report](results/typesafe_jev-1.14__tuning__anon.md).
+  - **Winner:**
+    - Picks the winner 62.8% of the time; the closing line gets 72.6% on the same bouts.
+    - Ranking quality (AUC) is 0.67, against 0.82 for the market.
+    - Badly overconfident. When it says 94%, that fighter wins 66% of the time, so its raw log
+      loss (0.839) is worse than a coin flip (0.693).
+    - With its confidence scaled down (one factor of about 0.27, cross-validated), log loss is
+      0.660: slightly better than a coin flip, though the 95% interval just touches zero. The
+      market is at 0.545.
+    - This analysis was done ad hoc and isn't in `lab.score` yet.
+  - **Method and round:** both are worse than base rates from earlier years. Its pick mix looks
+    sensible, but it favours round 2 over round 1, while round 1 finishes are more common.
+  - **Takeaway:** a weak winner signal far below the market, and no useful method or round signal
+    as asked.

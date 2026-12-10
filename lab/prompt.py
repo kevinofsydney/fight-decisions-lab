@@ -8,8 +8,9 @@ Variants:
 
 from __future__ import annotations
 
-import math
 from typing import Any
+
+import pandas as pd
 
 VARIANTS = ("anon", "named", "names_only")
 
@@ -23,12 +24,13 @@ METHODS = {"ko_tko": "KO or TKO", "sub": "submission", "dec": "decision"}
 
 
 def _clean(v: Any) -> Any:
-    if v is None:
+    """JSON-safe scalar: NaN, NA and NaT become None, floats are rounded."""
+    if hasattr(v, "item"):
+        v = v.item()
+    if v is None or (not isinstance(v, str) and pd.isna(v)):
         return None
     if isinstance(v, float):
-        return None if math.isnan(v) else round(v, 3)
-    if hasattr(v, "item"):
-        return _clean(v.item())
+        return round(v, 3)
     return v
 
 
@@ -43,9 +45,9 @@ def build_state(row: dict[str, Any], glossary: dict[str, dict[str, str]], varian
     if variant not in VARIANTS:
         raise ValueError(variant)
     bout: dict[str, Any] = {
-        "division": row["weight_class"],
-        "sex": row["sex"],
-        "title_fight": bool(row["is_title"]),
+        "division": _clean(row["weight_class"]),
+        "sex": _clean(row["sex"]),
+        "title_fight": bool(_clean(row["is_title"])),
         "scheduled_rounds": int(row["scheduled_rounds"]),
     }
     if variant in ("named", "names_only"):

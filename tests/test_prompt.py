@@ -74,3 +74,11 @@ def test_side_flip_is_deterministic_and_balanced():
 
 def test_wear_related_keys_excluded():
     assert {"last_ko_loss", "last_five_round_war"} <= EXCLUDED_KEYS
+
+
+def test_state_is_strict_json_when_bout_fields_are_missing():
+    import pandas as pd
+
+    row = ROW | {"weight_class": float("nan"), "sex": pd.NA, "a_stance": None}
+    for variant in ("anon", "named", "names_only"):
+        json.dumps(build_state(row, GLOSSARY, variant), allow_nan=False)
