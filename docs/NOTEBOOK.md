@@ -3,6 +3,23 @@
 Dated working notes, newest first. The README has the write-up; this file keeps the trail of how
 we got there, including the tuning-set runs on 2008–2011 bouts.
 
+- **2026-12-10: does a later cutoff help?** The owner asked whether training on bouts up to
+  2020, 2022 or 2024 and testing on the fights after would lift the decision models. These
+  models are used zero-shot and can't be fine-tuned, so the only fitted piece is the confidence
+  correction. That can't change which fighter is favoured, so accuracy is identical under any
+  cutoff. Refitting the correction on the years before each cutoff left log loss within ±0.001.
+
+  | Test window | Bouts | Market | fight-analyser | Gemini | GPT-6 Luna | Jev |
+  |---|---|---|---|---|---|---|
+  | 2020–2026 | 3,410 | 68.4% | 62.3% | 61.8% | 61.0% | 59.9% |
+  | 2022–2026 | 2,486 | 69.3% | 63.2% | 62.1% | 61.4% | 60.0% |
+  | 2024–2026 | 1,497 | 70.2% | 63.7% | 62.7% | 62.2% | 60.6% |
+
+  Every predictor scores a little higher on recent fights, the market most of all, so the gaps
+  don't close. Things that could move the needle: few-shot examples in the state (past fights
+  with results), a different prompt, or using the models' answers as inputs to fight-analyser's
+  own model.
+
 - **2026-12-10: full test, anon, all three models (7,018 bouts, 2012–2026).** 21,054 requests,
   no errors, $2.63. The README tables come from `lab.summary`, which scores every predictor on
   the bouts they all share (4,374 from 2018 onwards) and corrects confidence with temperatures
