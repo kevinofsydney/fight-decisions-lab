@@ -234,11 +234,11 @@ A backtest can only use fights that already happened, and these models may have 
 those. The cleanest test is a fight that hasn't happened yet. Before each card I log every
 model's prediction, with a timestamp and the market price at that moment, then score them once
 the results are in. Since memory can't help with a fight that hasn't happened, these runs
-include a second set with fighter names shown.
+also run the other two versions from the memory test: stats with names, and names alone.
 
 | Card | Date | Predictions | Status |
 |---|---|---|---|
-| [UFC 335: Oliveira vs. Lopes](forward/2026-12-12/README.md) | 2026-12-12 | 13 bouts × 3 models × 2 variants | Awaiting results |
+| [UFC 335: Oliveira vs. Lopes](forward/2026-12-12/README.md) | 2026-12-12 | 13 bouts × 3 models × 3 variants | Awaiting results |
 
 ```bash
 uv run python -m lab.forward predict    # next scheduled card

@@ -1,6 +1,6 @@
 # UFC 335: Oliveira vs. Lopes, 2026-12-12
 
-Predictions made 2026-12-10T07:17:54+00:00 UTC, before the event. Each cell is the predictor's favourite and its probability. Decision-model probabilities are corrected with the factors learned on 2008–2011 bouts (see the main README); the models saw stats only, no names. A second set, with names, is in `predictions.jsonl` and in the scorecard.
+Predictions made 2026-12-10T07:17:54+00:00 UTC, before the event. Each cell is the predictor's favourite and its probability. Decision-model probabilities are corrected with the factors learned on 2008–2011 bouts (see the main README); the models saw stats only, no names. Two more sets, stats with names and names alone, are in `predictions.jsonl` and in the scorecard.
 
 | Bout | Jev 1.14 | Gemini Decision 1 | GPT-6 Luna Decisions | fight-analyser | Market | Result |
 |---|---|---|---|---|---|---|

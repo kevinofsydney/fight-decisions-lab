@@ -5,7 +5,8 @@
 
 Predictions go to forward/<date>/predictions.jsonl, with the time they were made and the market
 price and fight-analyser's prediction at that moment. The prompt is the same as in the backtest.
-These fights haven't happened, so the `named` variant can't be memorised and is a fair test too.
+These fights haven't happened, so the `named` and `names_only` variants can't be memorised and
+are fair tests too.
 """
 
 from __future__ import annotations
@@ -29,7 +30,8 @@ from lab.score import METHOD_OPTIONS, logloss, round_options, temper
 from lab.summary import MODELS
 
 FORWARD_DIR = config.ROOT / "forward"
-VARIANTS = ("anon", "named")
+VARIANTS = ("anon", "named", "names_only")
+VARIANT_LABELS = {"anon": "stats only", "named": "stats + names", "names_only": "names only"}
 METHOD_WORDS = {"ko_tko": "KO/TKO", "sub": "submission", "dec": "decision"}
 
 
@@ -197,7 +199,8 @@ def write_card(event_date: str) -> Path:
         f"Predictions made {made} UTC, before the event. Each cell is the predictor's favourite "
         "and its probability. Decision-model probabilities are corrected with the factors learned "
         "on 2008–2011 bouts (see the main README); the models saw stats only, no names. "
-        "A second set, with names, is in `predictions.jsonl` and in the scorecard.",
+        "Two more sets, stats with names and names alone, are in `predictions.jsonl` and in "
+        "the scorecard.",
         "",
         "| Bout | " + " | ".join(names) + " | fight-analyser | Market | Result |",
         "|---|" + "---|" * (len(names) + 3),
@@ -300,7 +303,7 @@ def score_lines(event_date, preds, results, card, temps) -> list[str]:
                 hits.append((w["A"] >= 0.5) == a_won)
                 ll.append(logloss(np.array([w["A"] if a_won else w["B"]]))[0])
             if hits:
-                label = f"{name}, {'stats only' if variant == 'anon' else 'stats + names'}"
+                label = f"{name}, {VARIANT_LABELS[variant]}"
                 rows.append(f"| {label} | {sum(hits)}/{len(hits)} | {np.mean(ll):.3f} |")
     for col, label in [("mkt_p_a", "Market"), ("fdb_p_a", "fight-analyser")]:
         hits, ll = [], []
