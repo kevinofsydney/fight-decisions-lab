@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Derived from the fight-analyser database; rebuild with `python -m lab.extract`.
+data/
