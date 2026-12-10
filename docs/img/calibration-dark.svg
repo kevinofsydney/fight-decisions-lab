@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 696 478" width="696" height="478" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="0.0" y="22.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">When the model says X%, how often does that fighter win?</text>
+<text x="0.0" y="44.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="normal">Raw probabilities on 4,374 UFC bouts, 2018–2026, from stats only</text>
+<line x1="56.0" x2="386.0" y1="400.0" y2="400.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="404.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">0%</text>
+<text x="56.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="56.0" x2="386.0" y1="334.0" y2="334.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="338.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">20%</text>
+<text x="122.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">20%</text>
+<line x1="56.0" x2="386.0" y1="268.0" y2="268.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="272.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">40%</text>
+<text x="188.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">40%</text>
+<line x1="56.0" x2="386.0" y1="202.0" y2="202.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="206.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">60%</text>
+<text x="254.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">60%</text>
+<line x1="56.0" x2="386.0" y1="136.0" y2="136.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="140.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">80%</text>
+<text x="320.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">80%</text>
+<line x1="56.0" x2="386.0" y1="70.0" y2="70.0" stroke="#383838" stroke-width="1"/>
+<text x="48.0" y="74.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">100%</text>
+<text x="386.0" y="420.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">100%</text>
+<line x1="56" y1="400" x2="386" y2="70" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="260.6" y="163.0" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="normal">honest forecast</text>
+<text x="221.0" y="444.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="normal">Model said fighter A wins</text>
+<text transform="translate(14 235.0) rotate(-90)" font-size="13" fill="#9c9c9c" text-anchor="middle">Fighter A actually won</text>
+<path d="M72.3,294.5 L103.6,285.9 L137.7,248.0 L171.7,256.3 L203.1,240.3 L237.6,216.4 L272.1,217.6 L303.1,217.7 L336.2,209.4 L369.7,184.2" fill="none" stroke="#338ced" stroke-width="2"/>
+<circle cx="72.3" cy="294.5" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="103.6" cy="285.9" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="137.7" cy="248.0" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="171.7" cy="256.3" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="203.1" cy="240.3" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="237.6" cy="216.4" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="272.1" cy="217.6" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="303.1" cy="217.7" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="336.2" cy="209.4" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="369.7" cy="184.2" r="4.5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<path d="M111.9,334.0 L141.6,293.0 L173.1,290.0 L205.5,256.3 L236.3,229.4 L269.0,201.0 L303.8,185.7 L332.9,146.2" fill="none" stroke="#e76624" stroke-width="2"/>
+<circle cx="111.9" cy="334.0" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="141.6" cy="293.0" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="173.1" cy="290.0" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="205.5" cy="256.3" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="236.3" cy="229.4" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="269.0" cy="201.0" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="303.8" cy="185.7" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="332.9" cy="146.2" r="4.5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<path d="M62.4,287.0 L103.7,288.1 L139.6,260.8 L169.8,256.3 L202.2,307.2 L236.4,253.3 L272.6,231.7 L303.5,223.9 L336.0,237.1 L381.8,199.3" fill="none" stroke="#00a888" stroke-width="2"/>
+<circle cx="62.4" cy="287.0" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="103.7" cy="288.1" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="139.6" cy="260.8" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="169.8" cy="256.3" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="202.2" cy="307.2" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="236.4" cy="253.3" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="272.6" cy="231.7" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="303.5" cy="223.9" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="336.0" cy="237.1" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="381.8" cy="199.3" r="4.5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<rect x="400" y="140.25" width="10" height="10" rx="2" fill="#e76624"/>
+<text x="416.0" y="150.2" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal">Gemini Decision 1</text>
+<rect x="400" y="178.1995073891626" width="10" height="10" rx="2" fill="#338ced"/>
+<text x="416.0" y="188.2" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal">Jev 1.14</text>
+<rect x="400" y="196.1995073891626" width="10" height="10" rx="2" fill="#00a888"/>
+<text x="416.0" y="206.2" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal">GPT-6 Luna Decisions</text>
+<text x="0.0" y="462.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="normal">Bins with fewer than 40 bouts are hidden. Fighter A is chosen at random.</text>
+</svg>

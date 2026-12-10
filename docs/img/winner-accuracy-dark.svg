@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 696 332" width="696" height="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="0.0" y="22.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">Share of fight winners picked correctly</text>
+<text x="0.0" y="44.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="normal">4,374 UFC bouts, 2018–2026; decision models see pre-fight stats only</text>
+<line x1="190.0" x2="190.0" y1="70" y2="274" stroke="#383838" stroke-width="1"/>
+<text x="190.0" y="290.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">40%</text>
+<line x1="297.5" x2="297.5" y1="70" y2="274" stroke="#383838" stroke-width="1"/>
+<text x="297.5" y="290.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="405.0" x2="405.0" y1="70" y2="274" stroke="#383838" stroke-width="1"/>
+<text x="405.0" y="290.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">60%</text>
+<line x1="512.5" x2="512.5" y1="70" y2="274" stroke="#383838" stroke-width="1"/>
+<text x="512.5" y="290.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">70%</text>
+<line x1="620.0" x2="620.0" y1="70" y2="274" stroke="#383838" stroke-width="1"/>
+<text x="620.0" y="290.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">80%</text>
+<path d="M190.0,78.0 h289.2 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-289.2 z" fill="#6e6e6e"/>
+<text x="180.0" y="96.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Closing betting line</text>
+<path d="M190.0,116.0 h232.8 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-232.8 z" fill="#6e6e6e"/>
+<text x="180.0" y="134.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">fight-analyser model</text>
+<path d="M190.0,154.0 h218.8 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-218.8 z" fill="#e76624"/>
+<text x="180.0" y="172.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Gemini Decision 1</text>
+<path d="M190.0,192.0 h215.7 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-215.7 z" fill="#00a888"/>
+<text x="180.0" y="210.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">GPT-6 Luna Decisions</text>
+<path d="M190.0,230.0 h205.9 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-205.9 z" fill="#338ced"/>
+<text x="180.0" y="248.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Jev 1.14</text>
+<line x1="297.5" x2="297.5" y1="66" y2="274" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="297.5" y="60.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">coin flip</text>
+<text x="491.2" y="96.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">67.3%</text>
+<text x="434.8" y="134.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">62.0%</text>
+<text x="420.8" y="172.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">60.7%</text>
+<text x="417.7" y="210.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">60.4%</text>
+<text x="407.9" y="248.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">59.5%</text>
+<text x="0.0" y="316.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="normal">Every predictor is scored on the same bouts.</text>
+</svg>

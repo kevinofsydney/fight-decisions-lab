@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 696 256" width="696" height="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="0.0" y="22.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">Jev 1.14: share of winners picked, by what it was shown</text>
+<text x="0.0" y="44.0" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="normal">200 UFC bouts from 2008–2011, the tuning set</text>
+<line x1="190.0" x2="190.0" y1="70" y2="198" stroke="#383838" stroke-width="1"/>
+<text x="190.0" y="214.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">40%</text>
+<line x1="297.5" x2="297.5" y1="70" y2="198" stroke="#383838" stroke-width="1"/>
+<text x="297.5" y="214.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">50%</text>
+<line x1="405.0" x2="405.0" y1="70" y2="198" stroke="#383838" stroke-width="1"/>
+<text x="405.0" y="214.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">60%</text>
+<line x1="512.5" x2="512.5" y1="70" y2="198" stroke="#383838" stroke-width="1"/>
+<text x="512.5" y="214.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">70%</text>
+<line x1="620.0" x2="620.0" y1="70" y2="198" stroke="#383838" stroke-width="1"/>
+<text x="620.0" y="214.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">80%</text>
+<path d="M190.0,78.0 h241.3 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-241.3 z" fill="#338ced"/>
+<text x="180.0" y="96.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Stats only</text>
+<path d="M190.0,116.0 h300.9 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-300.9 z" fill="#338ced"/>
+<text x="180.0" y="134.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Stats + names</text>
+<path d="M190.0,154.0 h373.6 a4,4 0 0 1 4,4 v18.0 a4,4 0 0 1 -4,4 h-373.6 z" fill="#338ced"/>
+<text x="180.0" y="172.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="normal">Names only, no stats</text>
+<line x1="540.3" x2="540.3" y1="66" y2="198" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="540.3" y="60.0" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="normal">closing line 73%</text>
+<text x="443.3" y="96.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">62.8%</text>
+<text x="502.9" y="134.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">68.4%</text>
+<text x="575.6" y="172.0" font-size="13" fill="#efefef" text-anchor="start" font-weight="normal" stroke="#0d1117" stroke-width="5" paint-order="stroke">75.1%</text>
+<text x="0.0" y="240.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="normal">Closing line: the betting favourite on the same 200 bouts.</text>
+</svg>
